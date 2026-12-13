@@ -1,6 +1,6 @@
 # RFQ-Parser
 This is a request quotation parcel of varied language sentences for B2B packaging requirement products for kypson pvt ltd.
-I Have uploaded score results along with all for files including NOte.md for reasons and questions asked, Parse.py for RFQ key values calling and return function, requirement.txt and my_test.jsol custom data file of sentences. 
+I Have uploaded score results along with all for files including Note.md for reasons and questions asked, Parse.py for RFQ key values calling and return function, requirement.txt and my_test.jsol custom data file of sentences. 
 In order to see results Upload score.py first in any v env like collab /vscode
 then parse.py, then requiremnts.txt and then my-tests.jsonl
 run this command then to see score-
