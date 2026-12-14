@@ -38,3 +38,7 @@
 {"text": "ldpe sheet 2.5 lac kg 150 micron urgent requirement Patna", "expected": {"category": "film", "quantity": 250000, "unit": "kg", "gsm": null, "micron": 150, "location": "Patna"}}
 {"text": "ldpe sheet 15K kg 100 micron ki query hai Nagpur", "expected": {"category": "film", "quantity": 15000, "unit": "kg", "gsm": null, "micron": 100, "location": "Nagpur"}}
 {"text": "bopp pouch urgent requirement 50000 pcs, 90 gsm, Mumbai", "expected": {"category": "pouch", "quantity": 50000, "unit": "pcs", "gsm": 90, "micron": null, "location": "Mumbai"}}
+{"text": "das hazaar bopp bags chahiye", "expected": {"category": "bopp_bag", "quantity": 10000, "unit": "pcs", "gsm": null, "micron": null, "location": null}}
+{"text": "need 1 crore pouches", "expected": {"category": "pouch", "quantity": 10000000, "unit": "pcs", "gsm": null, "micron": null, "location": null}}
+{"text": "need 20000 bags, delivery in 15 days to Rajkot", "expected": {"category": "woven_sack", "quantity": 20000, "unit": "pcs", "gsm": null, "micron": null, "location": "Rajkot"}}
+{"text": "20,000 to 25,000 bopp bags", "expected": {"category": "bopp_bag", "quantity": 20000, "unit": "pcs", "gsm": null, "micron": null, "location": null}}
