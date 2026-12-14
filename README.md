@@ -47,7 +47,7 @@ print(result)
 
 
 
-# Note: RFQ Parser Task — Kypson Solutions
+# My own Notes : for RFQ Parser Task — Kypson Solutions
 # 1. Approach
 I began by researching Kypson’s B2B packaging marketplace ecosystem to understand core product categories like what they actually buy and sell, buyer terminology, and regional logistics. Using these insights alongside the task instructions, I constructed a robust custom test dataset (my_tests.jsonl) covering edge cases like Hinglish text, typos, incomplete information, missing units, variable number formats (e.g., 1,50,000, 2.5 lac, 15K), and conflicting quantities. I have then organized the local project workspace, engineered a rule-based parsing pipeline in parse.py utilizing regular expressions, and validated system performance using the provided score.py evaluation script.
 # 2. Test Performance
