@@ -28,8 +28,8 @@ with open("my_tests.jsonl", "r", encoding="utf-8") as f:
             print(f"Text:     {text}")
             print(f"Expected: {expected}")
             print(f"Got:      {got}\n")
-            if mismatches >= 3:
-                break # Stop after finding 3
+            if mismatches >= 10:
+                break # Stop after finding 10
 Use of AI-
 
 In understanding the Company's work flow, To generate the automation and testing score with a given score.py  using python Automation, And Python code automation by AI-agents as assistance.
