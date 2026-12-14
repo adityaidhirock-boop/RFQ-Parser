@@ -1,10 +1,33 @@
 import re
 
+NUM = r'(\d+(?:\.\d+)?)'
+MULT = {'lakh':100000,'lakhs':100000,'lac':100000,'lacs':100000,'thousand':1000,'hazaar':1000,'k':1000}
+
+def get_quantity(text):
+    t = re.sub(r'(?<=\d),(?=\d)', '', text.lower())
+    # drop phone numbers, sizes and specs before looking for a quantity
+    t = re.sub(r'\b\d{10,}\b', ' ', t)
+    t = re.sub(NUM + r'(\s*[x*×]\s*' + NUM + r')+', ' ', t)
+    t = re.sub(NUM + r'\s*(gsm|microns?|mic|inch|cm|mm|ply)\b', ' ', t)
+    m = re.search(NUM + r'\s*(lakhs?|lacs?|thousand|hazaar|k)\b', t)
+    if m:
+        q = float(m[1]) * MULT[m[2]]
+    else:
+        m = (re.search(NUM + r'\s*(?:pcs|pieces|bags|boxes|cartons|pouches|mt|tonnes?|tons?)\b', t)
+             or re.search(NUM + r'(?![\d.])(?!\s*kg)', t)
+             or re.search(NUM, t))
+        if not m:
+            return None
+        q = float(m[1])
+    return int(q) if q.is_integer() else q
+
 def parse_rfq(text: str) -> dict:
     text_lower = text.lower()
     
     category = "woven_sack"
-    if any(k in text_lower for k in ["bopp", "bop"]):
+    if "pouch" in text_lower:
+        category = "pouch"
+    elif any(k in text_lower for k in ["bopp", "bop"]):
         category = "bopp_bag"
     elif any(k in text_lower for k in ["fibc", "jumbo", "bulk"]):
         category = "fibc"
@@ -14,40 +37,21 @@ def parse_rfq(text: str) -> dict:
         category = "corrugated_box"
     elif any(k in text_lower for k in ["shrink", "stretch", "film", "ldpe", "sheet"]):
         category = "film"
-    elif any(k in text_lower for k in ["pouch"]):
-        category = "pouch"
     elif any(k in text_lower for k in ["woven", "sack", "cement", "ad star", "bag"]):
         category = "woven_sack"
 
-    quantity = None
-    cleaned_text = re.sub(r'(\d),(\d)', r'\1\2', text)
-    match_lac = re.search(r'([\d.]+)\s*(?:lac|lakh)', cleaned_text, re.IGNORECASE)
-    match_hazaar = re.search(r'([\d.]+)\s*(?:hazaar|thousand|k)', cleaned_text, re.IGNORECASE)
-
-    if match_lac:
-        quantity = float(match_lac.group(1)) * 100000
-    elif match_hazaar:
-        quantity = float(match_hazaar.group(1)) * 1000
-    else:
-        nums = re.findall(r'\b(\d+)\b', cleaned_text)
-        for n in nums:
-            val = int(n)
-            if val not in [50, 60, 70, 75, 80, 90, 100, 120, 150, 200, 250]:
-                quantity = val
-                break
-        if quantity is None and nums:
-            quantity = int(nums[0])
-
-    if quantity is not None and isinstance(quantity, float) and quantity.is_integer():
-        quantity = int(quantity)
+    quantity = get_quantity(text)
 
     unit = None
-    if re.search(r'\b(kg|kilogram)\b', text_lower):
-        unit = "kg"
-    elif re.search(r'\b(mt|ton|tonnes|tonne)\b', text_lower):
-        unit = "mt"
-    elif re.search(r'\b(pcs|pieces|bags)\b', text_lower) or quantity is not None:
-        unit = "pcs"
+    if quantity is not None:
+        if re.search(r'\d\s*(?:lakhs?|lacs?|hazaar|thousand|k)?\s*(?:pcs|pieces)\b', text_lower):
+            unit = "pcs"
+        elif re.search(r'\b(kg|kgs|kilogram)\b', text_lower):
+            unit = "kg"
+        elif re.search(r'\b(mt|ton|tons|tonne|tonnes)\b', text_lower):
+            unit = "mt"
+        else:
+            unit = "pcs"
 
     gsm = None
     gsm_match = re.search(r'(\d+)\s*gsm', text_lower)
