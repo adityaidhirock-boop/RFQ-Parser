@@ -65,7 +65,8 @@ Examples: 44 time: 0.00s category 43/44 97.7% quantity 42/44 95.5% unit 43/44 97
 # 3 --- Mismatch #3 (Row 42) --- Text: need 1 crore pouches Expected: {'category': 'pouch', 'quantity': 10000000, 'unit': 'pcs', 'gsm': None, 'micron': None, 'location': None} Got: {'category': 'pouch', 'quantity': 1, 'unit': 'pcs', 'gsm': None, 'micron': None, 'location': None}
 
 # 4 --- Mismatch #4 (Row 43) --- Text: need 20000 bags, delivery in 15 days to Rajkot Expected: {'category': 'woven_sack', 'quantity': 20000, 'unit': 'pcs', 'gsm': None, 'micron': None, 'location': 'Rajkot'} Got: {'category': 'woven_sack', 'quantity': 20000, 'unit': 'pcs', 'gsm': None, 'micron': None, 'location': None}
- #reasons 1#lisst is a typo and can be parsed as acronym but most probably key will not flag it as its not a important part of the key in the sentence.
+
+# reasons 1 - lisst is a typo and can be parsed as acronym but most probably key will not flag it as its not a important part of the key in the sentence.
 
 # 1 Why it happens: The keyword rule automatically assigns unit = "pcs" if the word "bags" appears anywhere in the message text. Even though the buyer is only asking for a price list with no order quantity specified, the parser mistakenly assumes an item unit.
 # 2 Expected vs. Got: Expected quantity: 20000, unit: 'pcs', but got quantity: 50000, unit: 'kg'.
