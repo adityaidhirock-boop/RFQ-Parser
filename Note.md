@@ -21,7 +21,7 @@ I adjusted the rules using the first 40 examples, and many share a similar patte
 2. "das hazaar bopp bags chahiye": returns no quantity, expected 10000. Numbers written as words are not handled.
 3. "need 1 crore pouches": returns 1, expected 10000000. "crore" is not a known multiplier.
 4. # reasons 1 
-# lisst is a typo and can be parsed as acronym but most probably key will not flag it as its not a important part pf the key in the sentence.
+# lisst is a typo and can be parsed as acronym but most probably key will not flag it as its not a important part of the key in the sentence.
 
 # Why it happens: The keyword rule automatically assigns unit = "pcs" if the word "bags" appears anywhere in the message text. Even though the buyer is only asking for a price list with no order quantity specified, the parser mistakenly assumes an item unit.
 # 2 Expected vs. Got: Expected quantity: 20000, unit: 'pcs', but got quantity: 50000, unit: 'kg'.
